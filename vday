@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Be My Valentine 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  background: #fff0f5;
+  padding: 28px 22px 32px;
+  border-radius: 26px;
+  text-align: center;
+  box-shadow: 0 18px 36px rgba(0,0,0,0.18);
+  width: 92%;
+  max-width: 420px;
+  z-index: 2;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: #e6005c;
+  font-size: clamp(32px, 8vw, 42px);
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(16px, 4.5vw, 20px);
+  color: #cc0052;
+  margin-bottom: 18px;
+}
+
+p {
+  color: #b30047;
+  font-size: clamp(16px, 4.5vw, 18px);
+  line-height: 1.4;
+}
+
+.buttons {
+  margin-top: 26px;
+  position: relative;
+  height: 90px;
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  position: absolute;
+}
+
+.yes-btn {
+  background-color: #ff4d6d;
+  color: white;
+  left: 50%;
+  transform: translateX(-70%);
+}
+
+.no-btn {
+  background-color: #e0e0e0;
+  color: #666;
+  left: 50%;
+  transform: translateX(10%);
+}
+
+/* Message – instant */
+.affirmation {
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 92, 138, 0.97);
+  color: white;
+  padding: 22px;
+  border-radius: 22px;
+  font-size: clamp(15px, 4.5vw, 18px);
+  text-align: center;
+  width: 92%;
+  max-width: 440px;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.3);
+  display: none;
+  z-index: 10;
+}
+
+/* Effects */
+.firework, .confetti {
+  position: fixed;
+  z-index: 20;
+}
+
+.firework {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+
+.confetti {
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  animation: fall 2.2s linear forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: translate(var(--x), var(--y)) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Trisha 💕</h1>
+  <div class="subtitle">From Debjeet ✍️</div>
+  <p>Will you be my Valentine? 💘</p>
+
+  <div class="buttons">
+    <button class="yes-btn" onclick="yesClick()">Yes 💖</button>
+    <button class="no-btn" id="noBtn">No 😅</button>
+  </div>
+</div>
+
+<div class="affirmation" id="affirmation">
+  💕 You are the most awesome, gorgeous, smart, badass person on the planet 💕  
+  <br><br>
+  I've missed you so so much.  
+  It's been forever since we have seen each other.  
+  <br>
+  Why you gotta be so rude?  
+  Don't you know that I'm a human too ❤️
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0c8b88a0a6.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const mercy = ["WAIT 😭", "PLEASE 🥺", "NOOO 💔", "I BELIEVE IN US 😩"];
+
+function moveNoButton() {
+  noBtn.textContent = mercy[Math.floor(Math.random() * mercy.length)];
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 60 + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+function yesClick() {
+  // Show message instantly
+  document.getElementById("affirmation").style.display = "block";
+
+  // Start music immediately (user gesture = allowed)
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.7;
+  music.play();
+
+  // Celebrate
+  fireworks();
+  confetti();
+}
+
+function fireworks() {
+  for (let i = 0; i < 80; i++) {
+    const f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = Math.random() * 100 + "%";
+    f.style.top = Math.random() * 100 + "%";
+    f.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    f.style.setProperty("--x", (Math.random()*320 - 160) + "px");
+    f.style.setProperty("--y", (Math.random()*320 - 160) + "px");
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1000);
+  }
+}
+
+function confetti() {
+  for (let i = 0; i < 140; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "%";
+    c.style.top = "-20px";
+    c.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 2400);
+  }
+}
+</script>
+
+</body>
+</html>
